@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Vinayakes Engineering & Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .services-section { padding: 100px 40px; background: var(--charcoal); }
+    .services-wrapper { max-width: 1100px; margin: 0 auto; }
+
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .service-block:last-child { border-bottom: none; margin-bottom: 0; }
+    .service-block.reverse { direction: rtl; }
+    .service-block.reverse > * { direction: ltr; }
+
+    .service-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .service-img-wrap img {
+      width: 100%; height: 280px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-img-wrap:hover img { transform: scale(1.05); }
+    .service-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 2px solid rgba(201,168,76,0);
+      border-radius: 4px;
+      transition: border-color 0.4s;
+      pointer-events: none;
+    }
+    .service-img-wrap:hover::after { border-color: rgba(201,168,76,0.4); }
+    .service-num-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--crimson);
+      color: var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      padding: 6px 12px;
+      border-radius: 2px;
+    }
+
+    .service-text .service-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .service-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .service-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .service-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    .feature-item i { color: var(--gold); font-size: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .service-block, .service-block.reverse { grid-template-columns: 1fr; direction: ltr; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <img src="vinayak.jpg" alt="Logo" class="nav-logo">
+    <div class="nav-brand-text">
+      <span class="brand-name">Vinayakes Engineering</span>
+      <span class="brand-sub">& Solutions</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="Services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Review.html">Reviews</a>
+    <a href="Certificates.html">Certificates</a>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Our <span>Services</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Services</div>
+  </div>
+</div>
+
+<section class="services-section">
+  <div class="section-header reveal">
+    <span class="section-label">What We Provide</span>
+    <h2 class="section-title">Complete Fire Safety Portfolio</h2>
+    <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  </div>
+
+  <div class="services-wrapper">
+
+    <!-- Service 1 -->
+    <div class="service-block">
+      <div class="service-img-wrap reveal-left">
+        <img src="ser1.jpg" alt="Fire Detection System">
+        <span class="service-num-badge">01 / DETECTION</span>
+      </div>
+      <div class="service-text reveal-right">
+        <span class="service-tag">Detection & Alarm</span>
+        <h3>Fire Detection System</h3>
+        <p>Comprehensive range of conventional and addressable intelligent fire alarm panels and workstations designed to detect fire at its earliest stage, giving you precious time to respond.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Addressable Ionization & Optical Smoke Detectors</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Optical Beam, Heat & Multi-Sensor Detectors</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Flame, LPG Gas & H2S Detectors</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Manual Call Points, Alarm Bells & Sounders</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Water Leak Detection & Passive Fire Protection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-block reverse">
+      <div class="service-img-wrap reveal-right">
+        <img src="ser2.jpg" alt="Fire Suppression System">
+        <span class="service-num-badge">02 / SUPPRESSION</span>
+      </div>
+      <div class="service-text reveal-left">
+        <span class="service-tag">Suppression Systems</span>
+        <h3>Fire Suppression System</h3>
+        <p>Advanced gaseous, foam and water-based suppression systems engineered to extinguish fires swiftly and minimize damage to property and assets.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Gaseous Systems: FM200, NAF 227ea, INERGEN, NOVEC, ARGONITE</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Foam Based Fire Suppression Systems</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Water Mist, Hydrants, Sprinklers & Deluge Systems</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Wet Chemical Kitchen Hood Systems</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Tube Technology Suppression Systems</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-block">
+      <div class="service-img-wrap reveal-left">
+        <img src="ser3.jpg" alt="Fire Extinguishers">
+        <span class="service-num-badge">03 / EXTINGUISHERS</span>
+      </div>
+      <div class="service-text reveal-right">
+        <span class="service-tag">Portable Equipment</span>
+        <h3>Fire Extinguishers</h3>
+        <p>A complete range of ISI and KITE marked fire extinguishers suitable for all fire classes, including ozone-friendly clean agents for sensitive environments.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Ozone-Friendly Clean Agent Extinguishers</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> ISI & KITE Marked ABC Dry Chemical Powder</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Carbon Dioxide & Water Type Extinguishers</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Wet Chemical, Mechanical Foam & AFFF Foam</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Water Mist Extinguishers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="service-block reverse">
+      <div class="service-img-wrap reveal-right">
+        <img src="ser4.jpg" alt="Fire Hydrant System">
+        <span class="service-num-badge">04 / HYDRANT</span>
+      </div>
+      <div class="service-text reveal-left">
+        <span class="service-tag">Hydrant Systems</span>
+        <h3>Fire Hydrant System</h3>
+        <p>Courtyard and Wet Riser fire hydrant systems for residential buildings, commercial complexes, shopping malls, warehouses and industrial premises.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Courtyard Hydrant Systems</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Wet Riser Fire Hydrant Systems</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Perimeter Piping with Wet Riser Integration</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Courtyard Hydrant Valves & Water Monitors</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Hose Reels & Cut-Off Valves — Manual & Auto</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 5 -->
+    <div class="service-block">
+      <div class="service-img-wrap reveal-left">
+        <img src="ser5.jpg" alt="Sprinkler System">
+        <span class="service-num-badge">05 / SPRINKLER</span>
+      </div>
+      <div class="service-text reveal-right">
+        <span class="service-tag">Sprinkler Systems</span>
+        <h3>Sprinkler System</h3>
+        <p>With a 97% success rate, automatic sprinkler systems are the most reliable fire suppression method for commercial buildings, hospitals and high-occupancy spaces, designed per NBC standards.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Fully Automatic Operation — Minimal Manpower</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Upright, Pendant & Side Wall Sprinkler Types</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Designed per NBC Standards</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Suitable for Commercial, Hospital & Warehouse Use</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Temperature-Calibrated Quartzoid Bulb Selection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 6 -->
+    <div class="service-block reverse">
+      <div class="service-img-wrap reveal-right">
+        <img src="ser6.jpg" alt="Addressable Fire Alarm">
+        <span class="service-num-badge">06 / ADDRESSABLE</span>
+      </div>
+      <div class="service-text reveal-left">
+        <span class="service-tag">Smart Alarm Systems</span>
+        <h3>Addressable Fire Alarm System</h3>
+        <p>Advanced addressable fire alarm systems where every device has a unique ID — allowing the control panel to pinpoint the exact location of a fire or fault anywhere in the building.</p>
+        <div class="service-features">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Unique Address per Device — Precise Location ID</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Smoke Detectors, Heat Detectors & Call Points</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Real-Time Panel Monitoring & Fault Detection</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Scalable for Large Commercial Buildings</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Reduced False Alarms with Intelligent Analytics</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" style="padding:70px 40px;">
+  <div class="reveal">
+    <h2>Ready to Secure Your Premises?</h2>
+    <p>Contact us for a free site assessment and customized fire safety solution.</p>
+    <div class="cta-buttons">
+      <a href="Contact.html" class="btn-white"><i class="fas fa-envelope"></i> Contact Us</a>
+      <a href="https://wa.me/919958138552?text=Hello%20I%20want%20to%20know%20more%20about%20your%20services" target="_blank" class="btn-outline" style="border-color:white;color:white;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row"><img src="vinayak.jpg" alt="Logo" class="footer-logo-img"><div><div class="footer-brand-name">Vinayakes Engineering</div><div class="footer-brand-sub">& Solutions</div></div></div>
+      <p class="footer-desc">Complete fire protection — design, supply, installation, commissioning & maintenance.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="Services.html">Services</a></li><li><a href="about.html">About Us</a></li><li><a href="Contact.html">Contact</a></li><li><a href="Review.html">Reviews</a></li><li><a href="Certificates.html">Certificates</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><div class="footer-contact-item"><span class="icon"><i class="fas fa-phone"></i></span><p>+91 9958138552</p></div><div class="footer-contact-item"><span class="icon"><i class="fas fa-envelope"></i></span><p>vinayakes@gmail.com</p></div><div class="footer-contact-item"><span class="icon"><i class="fas fa-map-marker-alt"></i></span><p>Sector-103, Gurgaon-122006, Haryana</p></div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 <span>Vinayakes Engineering & Solutions</span> — All Rights Reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

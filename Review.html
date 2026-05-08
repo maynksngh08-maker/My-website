@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — Vinayakes Engineering & Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .reviews-section { padding: 100px 40px; background: var(--charcoal); }
+    .reviews-inner { max-width: 1100px; margin: 0 auto; }
+
+    /* Rating summary bar */
+    .rating-summary {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 40px;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 70px;
+      flex-wrap: wrap;
+    }
+    .rating-big { text-align: center; }
+    .rating-big .score {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; font-weight: 900;
+      color: var(--gold); line-height: 1;
+    }
+    .rating-big .stars { color: var(--gold); font-size: 1.2rem; margin: 8px 0; }
+    .rating-big .count { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px; }
+    .rating-bars { flex: 1; min-width: 200px; }
+    .rating-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .rating-row .label { font-size: 0.8rem; color: var(--text-muted); width: 40px; }
+    .rating-row .bar { flex: 1; height: 6px; background: var(--charcoal-light); border-radius: 3px; overflow: hidden; }
+    .rating-row .bar-fill {
+      height: 100%; background: var(--gold); border-radius: 3px;
+      width: 0; transition: width 1.2s ease;
+    }
+    .rating-row .pct { font-size: 0.75rem; color: var(--text-muted); width: 32px; text-align: right; }
+
+    /* Review cards */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+    .review-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 4px;
+      padding: 32px;
+      position: relative;
+      transition: var(--transition);
+    }
+    .review-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .review-card .quote-icon {
+      font-size: 2.5rem;
+      color: rgba(201,168,76,0.15);
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .review-card .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
+    .review-card .review-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .reviewer {
+      display: flex; align-items: center; gap: 14px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding-top: 18px;
+    }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+    .reviewer-role { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Screenshot gallery */
+    .screenshot-section { }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .screenshot-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .screenshot-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.3); }
+    .screenshot-card img { width: 100%; height: auto; object-fit: cover; }
+
+    /* CTA to leave review */
+    .leave-review {
+      margin-top: 80px;
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 50px 40px;
+      text-align: center;
+    }
+    .leave-review h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 12px; }
+    .leave-review p { font-size: 0.9rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 28px; line-height: 1.8; }
+
+    @media (max-width: 768px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      .rating-summary { flex-direction: column; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <img src="vinayak.jpg" alt="Logo" class="nav-logo">
+    <div class="nav-brand-text">
+      <span class="brand-name">Vinayakes Engineering</span>
+      <span class="brand-sub">& Solutions</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="Services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Review.html">Reviews</a>
+    <a href="Certificates.html">Certificates</a>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Client <span>Reviews</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Reviews</div>
+  </div>
+</div>
+
+<section class="reviews-section">
+  <div class="section-header reveal">
+    <span class="section-label">What Our Clients Say</span>
+    <h2 class="section-title">Trusted by Hundreds</h2>
+    <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  </div>
+
+  <div class="reviews-inner">
+
+    <!-- Rating Summary -->
+    <div class="rating-summary reveal">
+      <div class="rating-big">
+        <div class="score">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="count">Based on 100+ reviews</div>
+      </div>
+      <div class="rating-bars" id="ratingBars">
+        <div class="rating-row">
+          <span class="label">5 ★</span>
+          <div class="bar"><div class="bar-fill" data-width="90%"></div></div>
+          <span class="pct">90%</span>
+        </div>
+        <div class="rating-row">
+          <span class="label">4 ★</span>
+          <div class="bar"><div class="bar-fill" data-width="7%"></div></div>
+          <span class="pct">7%</span>
+        </div>
+        <div class="rating-row">
+          <span class="label">3 ★</span>
+          <div class="bar"><div class="bar-fill" data-width="2%"></div></div>
+          <span class="pct">2%</span>
+        </div>
+        <div class="rating-row">
+          <span class="label">2 ★</span>
+          <div class="bar"><div class="bar-fill" data-width="1%"></div></div>
+          <span class="pct">1%</span>
+        </div>
+        <div class="rating-row">
+          <span class="label">1 ★</span>
+          <div class="bar"><div class="bar-fill" data-width="0%"></div></div>
+          <span class="pct">0%</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Verified Platform</div>
+        <div style="font-size:2rem; color:var(--text-muted);"><i class="fab fa-google"></i></div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Google Business</div>
+      </div>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="reviews-grid">
+      <div class="review-card reveal delay-1">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Bahut accha service hai, quality top notch! The fire detection system they installed at our warehouse is excellent. Very professional team.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div><div class="reviewer-name">Rahul Sharma</div><div class="reviewer-role">Warehouse Manager</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-2">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Best service and very reliable company. They installed a complete sprinkler system in our commercial complex on time and within budget.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">P</div>
+          <div><div class="reviewer-name">Priya Verma</div><div class="reviewer-role">Property Developer</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-3">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Best experience, highly recommended! Joginder Singh's team is extremely knowledgeable about fire safety standards and codes. Great support.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div><div class="reviewer-name">Aman Singh</div><div class="reviewer-role">Building Contractor</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-2">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Got our office fire safety audit done by Vinayakes. They identified gaps and installed a comprehensive addressable alarm system. Very thorough work.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div><div class="reviewer-name">Sunita Gupta</div><div class="reviewer-role">Office Administrator</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-3">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Responsive, knowledgeable and cost-effective. They provided FM200 suppression system for our server room and the quality of installation is superb.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">V</div>
+          <div><div class="reviewer-name">Vikram Malhotra</div><div class="reviewer-role">IT Manager</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-4">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">Very good after-sales maintenance service. They respond quickly to any issue and the team is always available on call. Will definitely use again.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">N</div>
+          <div><div class="reviewer-name">Neha Kapoor</div><div class="reviewer-role">Facility Manager</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot gallery -->
+    <div class="screenshot-section">
+      <div class="section-header reveal">
+        <span class="section-label">Real Feedback</span>
+        <h2 class="section-title" style="font-size:2rem;">Our Clients' Work</h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+      </div>
+      <div class="screenshot-grid">
+        <div class="screenshot-card reveal delay-1">
+          <img src="ss1.jpg" alt="Client Site">
+        </div>
+      </div>
+    </div>
+
+    <!-- Leave a Review CTA -->
+    <div class="leave-review reveal">
+      <h3>Share Your Experience</h3>
+      <p>Have you worked with Vinayakes Engineering? We'd love to hear from you. Your feedback helps us serve better.</p>
+      <a href="https://wa.me/919958138552?text=I%20would%20like%20to%20leave%20a%20review" target="_blank" class="btn-gold">
+        <i class="fab fa-whatsapp"></i> Share Your Review
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="footer-logo-row"><img src="vinayak.jpg" alt="Logo" class="footer-logo-img"><div><div class="footer-brand-name">Vinayakes Engineering</div><div class="footer-brand-sub">& Solutions</div></div></div><p class="footer-desc">Gurgaon's trusted fire safety partner. End-to-end fire protection since 2011.</p></div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="Services.html">Services</a></li><li><a href="about.html">About Us</a></li><li><a href="Contact.html">Contact</a></li><li><a href="Review.html">Reviews</a></li><li><a href="Certificates.html">Certificates</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><div class="footer-contact-item"><span class="icon"><i class="fas fa-phone"></i></span><p>+91 9958138552</p></div><div class="footer-contact-item"><span class="icon"><i class="fas fa-envelope"></i></span><p>vinayakes@gmail.com</p></div><div class="footer-contact-item"><span class="icon"><i class="fas fa-map-marker-alt"></i></span><p>Sector-103, Gurgaon-122006, Haryana</p></div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 <span>Vinayakes Engineering & Solutions</span> — All Rights Reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Animate rating bars on scroll
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.currentTarget.querySelectorAll('.bar-fill').forEach(fill => {
+        fill.style.width = fill.getAttribute('data-width');
+      });
+      barObserver.unobserve(e.currentTarget);
+    }
+  });
+}, { threshold: 0.3 });
+const ratingEl = document.getElementById('ratingBars');
+if (ratingEl) barObserver.observe(ratingEl.closest('.rating-summary'));
+</script>
+</body>
+</html>

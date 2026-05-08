@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinayakes Engineering & Solutions — Fire Safety Experts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ─── Hero Main ─── */
+    .hero-main {
+      min-height: 100vh;
+      margin-top: 75px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('navbar.jpg') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(90,0,0,0.88) 0%, rgba(26,26,26,0.92) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-text { }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      animation: fadeDown 0.6s ease both;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      animation: blink 1.5s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+    .hero-headline span {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 20px 0 36px;
+      animation: fadeDown 0.6s 0.2s ease both;
+    }
+    .hero-tagline strong { color: var(--text-light); }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeDown 0.6s 0.3s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 50px;
+      animation: fadeDown 0.6s 0.4s ease both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .hero-stat .lbl {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .hero-stat-divider { width: 1px; background: rgba(201,168,76,0.2); align-self: stretch; }
+
+    /* Hero slider */
+    .hero-slider-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.25);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      animation: slideInRight 0.8s 0.3s ease both;
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .hero-slider-wrap .slider { width: 100%; }
+    .hero-slider-wrap .slides { display: flex; transition: transform 0.6s cubic-bezier(0.77,0,0.175,1); }
+    .hero-slider-wrap .slide { min-width: 100%; }
+    .hero-slider-wrap .slide img {
+      width: 100%; height: 320px;
+      object-fit: cover;
+    }
+    .slider-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, rgba(90,0,0,0.7), transparent);
+    }
+    .dots {
+      position: absolute; bottom: 16px; left: 0; right: 0;
+      text-align: center; z-index: 10;
+    }
+    .dots span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dots span.active {
+      background: var(--gold);
+      transform: scale(1.4);
+    }
+
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-slider-wrap { display: none; }
+      .hero-stats { gap: 20px; }
+    }
+
+    /* ─── Ticker ─── */
+    .ticker {
+      background: var(--crimson-dark);
+      padding: 10px 0;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 40px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .ticker-item i { color: var(--gold); }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── Stats Bar ─── */
+    .stats-bar {
+      background: var(--charcoal-mid);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .stats-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 35px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,0.1);
+      transition: background 0.3s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(201,168,76,0.05); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    @media (max-width: 600px) {
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── Why Us ─── */
+    .why-us {
+      padding: 100px 40px;
+      background: var(--charcoal);
+    }
+    .why-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 4px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--crimson));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s ease;
+    }
+    .why-card:hover::before { transform: scaleY(1); }
+    .why-card:hover {
+      background: rgba(201,168,76,0.05);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .why-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .why-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; }
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Services Preview ─── */
+    .services-preview {
+      padding: 100px 40px;
+      background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-mid) 100%);
+    }
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .srv-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .srv-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .srv-card:hover img { transform: scale(1.08); }
+    .srv-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(90,0,0,0.9) 0%, rgba(0,0,0,0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .srv-card:hover .srv-overlay { background: linear-gradient(to top, rgba(90,0,0,0.95) 0%, rgba(0,0,0,0.4) 60%); }
+    .srv-num {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .srv-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+    .srv-arrow {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--charcoal);
+      font-size: 0.8rem;
+      margin-top: 12px;
+      transform: translateX(-10px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .srv-card:hover .srv-arrow { transform: translateX(0); opacity: 1; }
+    .services-cta {
+      text-align: center;
+      margin-top: 50px;
+    }
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── CTA Band ─── */
+    .cta-band {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('navbar.jpg') center/cover;
+      opacity: 0.06;
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+    .cta-band p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      position: relative; z-index: 1;
+    }
+    .cta-band .cta-buttons { position: relative; z-index: 1; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px;
+      background: var(--white);
+      color: var(--crimson);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .btn-white:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <img src="vinayak.jpg" alt="Logo" class="nav-logo">
+    <div class="nav-brand-text">
+      <span class="brand-name">Vinayakes Engineering</span>
+      <span class="brand-sub">& Solutions</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="Services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Review.html">Reviews</a>
+    <a href="Certificates.html">Certificates</a>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker" style="margin-top:75px;">
+  <div class="ticker-inner">
+    <span class="ticker-item"><i class="fas fa-fire"></i> Fire Detection Systems</span>
+    <span class="ticker-item"><i class="fas fa-shield-alt"></i> Suppression Systems</span>
+    <span class="ticker-item"><i class="fas fa-fire-extinguisher"></i> Fire Extinguishers</span>
+    <span class="ticker-item"><i class="fas fa-tint"></i> Hydrant Systems</span>
+    <span class="ticker-item"><i class="fas fa-spray-can"></i> Sprinkler Systems</span>
+    <span class="ticker-item"><i class="fas fa-bell"></i> Addressable Alarm Systems</span>
+    <!-- Duplicate for seamless scroll -->
+    <span class="ticker-item"><i class="fas fa-fire"></i> Fire Detection Systems</span>
+    <span class="ticker-item"><i class="fas fa-shield-alt"></i> Suppression Systems</span>
+    <span class="ticker-item"><i class="fas fa-fire-extinguisher"></i> Fire Extinguishers</span>
+    <span class="ticker-item"><i class="fas fa-tint"></i> Hydrant Systems</span>
+    <span class="ticker-item"><i class="fas fa-spray-can"></i> Sprinkler Systems</span>
+    <span class="ticker-item"><i class="fas fa-bell"></i> Addressable Alarm Systems</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero-main" style="margin-top:0;">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Gurgaon's Trusted Fire Safety Partner Since 2011
+      </div>
+      <h1 class="hero-headline">
+        Your Safety.
+        <span>Our Responsibility.</span>
+      </h1>
+      <p class="hero-tagline">
+        Designing, supplying, installing and maintaining <strong>world-class fire protection systems</strong> for residential, commercial and industrial premises across India.
+      </p>
+      <div class="hero-cta">
+        <a href="Services.html" class="btn-gold pulse-btn"><i class="fas fa-fire-extinguisher"></i> Our Services</a>
+        <a href="Contact.html" class="btn-outline"><i class="fas fa-phone"></i> Get a Quote</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num counter" data-target="14" data-suffix="+">0+</div>
+          <div class="lbl">Years Experience</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="num counter" data-target="500" data-suffix="+">0+</div>
+          <div class="lbl">Projects Done</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="num counter" data-target="6" data-suffix="">0</div>
+          <div class="lbl">Service Types</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider -->
+    <div class="hero-slider-wrap">
+      <div class="slider">
+        <div class="slides" id="slides">
+          <div class="slide"><img src="img1.jpg" alt="Fire Safety"></div>
+          <div class="slide"><img src="img2.jpg" alt="Fire Safety"></div>
+          <div class="slide"><img src="img3.jpg" alt="Fire Safety"></div>
+        </div>
+      </div>
+      <div class="slider-overlay"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="97" data-suffix="%">0%</div>
+      <div class="stat-label">System Success Rate</div>
+    </div>
+    <div class="stat-item reveal delay-1">
+      <div class="stat-num counter" data-target="20" data-suffix="+">0+</div>
+      <div class="stat-label">Years of Expertise</div>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <div class="stat-num counter" data-target="9" data-suffix="">0</div>
+      <div class="stat-label">Standards Followed</div>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- Why Us -->
+<section class="why-us">
+  <div class="section-header reveal">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">Built on Trust.<br>Delivered with Excellence.</h2>
+    <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal delay-1">
+      <div class="why-icon"><i class="fas fa-handshake"></i></div>
+      <h3>Integrity</h3>
+      <p>We do the right thing — always. Our transparent practices and honest dealings have earned us the trust of hundreds of clients across Haryana and beyond.</p>
+    </div>
+    <div class="why-card reveal delay-2">
+      <div class="why-icon"><i class="fas fa-award"></i></div>
+      <h3>Professionalism</h3>
+      <p>Expert team led by Joginder Singh with 20+ years in fire protection. Every project is executed with the highest standards of conduct and technical competence.</p>
+    </div>
+    <div class="why-card reveal delay-3">
+      <div class="why-icon"><i class="fas fa-coins"></i></div>
+      <h3>Value for Money</h3>
+      <p>Premium fire protection systems at competitive pricing. We maximize benefits and minimize costs without compromising on safety or quality.</p>
+    </div>
+    <div class="why-card reveal delay-2">
+      <div class="why-icon"><i class="fas fa-certificate"></i></div>
+      <h3>Certified Standards</h3>
+      <p>Our work complies with NFPA, BIS, NBC, FM Global, UL, LPCB and European standards — ensuring your systems meet every regulatory requirement.</p>
+    </div>
+    <div class="why-card reveal delay-3">
+      <div class="why-icon"><i class="fas fa-tools"></i></div>
+      <h3>End-to-End Service</h3>
+      <p>From design and engineering to supply, installation, testing, commissioning and ongoing maintenance — we handle everything under one roof.</p>
+    </div>
+    <div class="why-card reveal delay-4">
+      <div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h3>Established Since 2011</h3>
+      <p>Rooted in the Millennium City of Gurgaon, we have grown to be one of the most reliable fire safety companies in the NCR region.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services Preview -->
+<section class="services-preview">
+  <div class="section-header reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Complete Fire Protection Solutions</h2>
+    <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  </div>
+  <div class="services-grid">
+    <div class="srv-card reveal delay-1">
+      <img src="ser1.jpg" alt="Fire Detection">
+      <div class="srv-overlay">
+        <div class="srv-num">01</div>
+        <div class="srv-name">Fire Detection System</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-card reveal delay-2">
+      <img src="ser2.jpg" alt="Fire Suppression">
+      <div class="srv-overlay">
+        <div class="srv-num">02</div>
+        <div class="srv-name">Fire Suppression System</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-card reveal delay-3">
+      <img src="ser3.jpg" alt="Extinguishers">
+      <div class="srv-overlay">
+        <div class="srv-num">03</div>
+        <div class="srv-name">Fire Extinguishers</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-card reveal delay-2">
+      <img src="ser4.jpg" alt="Hydrant">
+      <div class="srv-overlay">
+        <div class="srv-num">04</div>
+        <div class="srv-name">Fire Hydrant System</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-card reveal delay-3">
+      <img src="ser5.jpg" alt="Sprinkler">
+      <div class="srv-overlay">
+        <div class="srv-num">05</div>
+        <div class="srv-name">Sprinkler System</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-card reveal delay-4">
+      <img src="ser6.jpg" alt="Addressable">
+      <div class="srv-overlay">
+        <div class="srv-num">06</div>
+        <div class="srv-name">Addressable Fire Alarm</div>
+        <a href="Services.html" class="srv-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="services-cta reveal">
+    <a href="Services.html" class="btn-gold">View All Services <i class="fas fa-chevron-right"></i></a>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<section class="cta-band">
+  <div class="reveal">
+    <h2>Need Fire Safety Consultation?</h2>
+    <p>Talk to our experts today. We'll assess your premises and recommend the perfect fire protection solution.</p>
+    <div class="cta-buttons">
+      <a href="Contact.html" class="btn-white"><i class="fas fa-phone"></i> Call Us Now</a>
+      <a href="https://wa.me/919958138552?text=Hello%20I%20want%20to%20know%20more" target="_blank" class="btn-outline" style="border-color:white;color:white;">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="vinayak.jpg" alt="Logo" class="footer-logo-img">
+        <div>
+          <div class="footer-brand-name">Vinayakes Engineering</div>
+          <div class="footer-brand-sub">& Solutions</div>
+        </div>
+      </div>
+      <p class="footer-desc">Established in 2011, Gurgaon's leading fire protection specialists — designing, supplying, installing and maintaining complete fire safety systems.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Review.html">Reviews</a></li>
+        <li><a href="Certificates.html">Certificates</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact Us</div>
+      <div class="footer-contact-item">
+        <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+        <p>Main Daultabad Road, Near Dwarka Expressway, Sector-103, Gurgaon-122006, Haryana</p>
+      </div>
+      <div class="footer-contact-item">
+        <span class="icon"><i class="fas fa-phone"></i></span>
+        <p>+91 9958138552</p>
+      </div>
+      <div class="footer-contact-item">
+        <span class="icon"><i class="fas fa-envelope"></i></span>
+        <p>vinayakes@gmail.com</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Vinayakes Engineering & Solutions</span> — All Rights Reserved. | Gurgaon, Haryana</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
